@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ein Webbasierter Routenplaner</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Turf.js/6.5.0/turf.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-title">
+        <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Icon">
+        <span>Ein Webbasierter Routenplaner</span>
+
+        <button id="anleitungButton" class="anleitung-btn">📖 Anleitung</button>
+    </div>
+</header>
+
+
+
+<div class="container">
+
+    <div id="map"></div>
+
+
+    <div class="info-box">
+        <h2>📍 Klick-Position</h2>
+
+
+        <div class="input-group">
+            <label>Start:</label>
+            <input type="text" id="start-lat" placeholder="Breitengrad" readonly>
+            <input type="text" id="start-lng" placeholder="Längengrad" readonly>
+            <input type="number" id="start-node-id" placeholder="Knoten-ID eingeben oder wählen" min="0">
+        </div>
+
+        <!-- Zielpunkt -->
+        <div class="input-group">
+            <label>Ziel:</label>
+            <input type="text" id="ziel-lat" placeholder="Breitengrad" readonly>
+            <input type="text" id="ziel-lng" placeholder="Längengrad" readonly>
+            <input type="number" id="ziel-node-id" placeholder="Knoten-ID eingeben oder wählen" min="0">
+        </div>
+
+
+        <div class="modal fade" id="errorModal" tabindex="-1" aria-labelledby="errorModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="errorModalLabel">⚠️ Standort außerhalb Deutschlands</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        Du kannst nur in Deutschland einen Punkt setzen.
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Verstanden</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="anleitungModal" tabindex="-1" aria-labelledby="anleitungModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-bold" id="anleitungModalLabel">Anleitung & Matrikelnummern</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+                    </div>
+                    <div class="modal-body">
+                        <h2 class="fw-bold text-center">Matrikelnummern</h2>
+                        <hr>
+                        <ul class="list-unstyled text-center">
+                            <li><strong>Eliana Elshani</strong> – MN: 3682263</li>
+                            <li><strong>Assiele Meragi</strong> – MN: 3654398</li>
+                            <li><strong>Philipp Roth</strong> – MN: 3662018</li>
+                        </ul>
+                        <hr>
+                        <h2>Anleitung</h2>
+                        <ol class="text-justify">
+                            <li>Durch Klicken auf die Karte können Start- und Zielpunkt gesetzt werden.</li>
+                            <li>Die Anwendung ermittelt automatisch den nächstgelegenen Knoten und markiert ihn auf der Karte.</li>
+                            <li>Alternativ kann eine Knoten-ID manuell eingegeben werden, um einen bestimmten Punkt auszuwählen.</li>
+                            <li>Mit der Schaltfläche „Route berechnen“ wird der kürzeste Weg zwischen den gewählten Punkten ermittelt und auf der Karte dargestellt.</li>
+                            <li>Falls die gesetzten Markierungen entfernt werden sollen, kann die Schaltfläche „Punkte löschen“ genutzt werden.</li>
+                        </ol>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Schließen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade" id="fehlerModal" tabindex="-1" aria-labelledby="fehlerModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header bg-danger text-white">
+                        <h5 class="modal-title" id="fehlerModalLabel">Fehler</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Schließen"></button>
+                    </div>
+                    <div class="modal-body" id="fehlerNachricht">
+                        Es ist ein unbekannter Fehler aufgetreten.
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">OK</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+        <button class="btn-primary" onclick="berechneRoute()"> Route berechnen</button>
+
+        <button class="btn-danger" onclick="loeschePunkte()">Punkte löschen</button>
+
+
+        <footer>© 2025 OpenStreetMap & Leaflet</footer>
+    </div>
+</div>
+
+
+
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
