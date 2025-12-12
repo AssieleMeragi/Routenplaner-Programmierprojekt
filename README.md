@@ -72,16 +72,6 @@ Stelle sicher, dass die folgende Software auf deinem Rechner installiert ist:
 
 Vielen Dank, dass Sie unser Projekt erkundet haben! Wir hoffen, dass Sie es nützlich finden und dass es Ihren Erwartungen entspricht.
 
-## Mitwirkende
 
-- **Assiele Meragi**  
-  Matriculation Number: 3654398  
-  Email: st183006@stud.uni-stuttgart.de
 
-- **Eliana Elshani**  
-  Matriculation Number: 3682263  
-  Email: st184472@stud.uni-stuttgart.de
-
-- **Philipp Roth**  
-  Matriculation Number: 3662018 
   

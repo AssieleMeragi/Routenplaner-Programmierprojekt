@@ -3,15 +3,7 @@ package backend;
 import java.util.LinkedList;
 import java.util.List;
 
-/**
- * @author Assiele Meragi MN:3654398
- * @author  Eliana Elshani MN:MN: 3682263
- * @author Philipp Roth MN: 3662018
- */
 
-/**
- *
- */
 public class ClosestNodeFinder {
     private static final double EARTH_RADIUS = 6371 ;
     private final double[] nodeLatitudes;

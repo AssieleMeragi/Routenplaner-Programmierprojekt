@@ -1,10 +1,6 @@
 package backend;
 
-/**
- * @author Assiele Meragi MN:3654398
- * @author  Eliana Elshani MN:3682263
- * @author Philipp Roth MN: 3662018
- */
+
 
 import java.io.BufferedReader;
 import java.io.FileReader;

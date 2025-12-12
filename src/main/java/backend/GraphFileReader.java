@@ -4,14 +4,6 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 
-/**
- * A utility class for reading graph data from a file and constructing a Graph object.
- * The input file must follow a specific format with node and edge information.
- *
- * @author Assiele Meragi MN:3654398
- * @author Eliana Elshani MN:3682263
- * @author Philipp Roth MN: 3662018
- */
 
 public class GraphFileReader {
 

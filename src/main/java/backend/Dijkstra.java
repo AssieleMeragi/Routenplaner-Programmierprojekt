@@ -2,14 +2,6 @@ package backend;
 
 import java.util.*;
 
-/**
- * A class implementing Dijkstra's shortest path algorithm for finding the shortest path between nodes in a graph.
- * It supports both one-to-one and one-to-all shortest path computations.
- *
- * @author Assiele Meragi MN:3654398
- * @author Eliana Elshani MN:3682263
- * @author Philipp Roth MN: 3662018
- */
 
 public class Dijkstra{
 

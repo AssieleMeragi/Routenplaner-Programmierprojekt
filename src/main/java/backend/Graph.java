@@ -3,15 +3,6 @@ package backend;
 import java.util.*;
 import java.util.stream.IntStream;
 
-/**
- * Represents a graph using primitive arrays for node coordinates and Dijkstra weights,
- * and an adjacency list for edge relationships.
- *
- * @author Assiele Meragi MN:3654398
- * @author  Eliana Elshani MN:MN: 3682263
- * @author Philipp Roth MN: 3662018
- */
-
 public class Graph {
 
     //number of nodes in the graph
